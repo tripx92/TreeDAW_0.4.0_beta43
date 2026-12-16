@@ -76,7 +76,7 @@ fun ArrangeView(ui: UiState) {
                 Row(Modifier.width(HEAD_W - 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text("🎬 VID", color = Pal.orange, fontSize = 10.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
                     Btn("M", vt.muted, Modifier.width(20.dp).height(20.dp), Pal.red) { vt.muted = !vt.muted }
-                    Btn("✂", false, Modifier.width(20.dp).height(20.dp), Pal.blue) { vt.splitAtBeat(a.playhead) }
+                    Btn("✂", false, Modifier.width(20.dp).height(20.dp), Pal.blue) { vt.splitAtBeat(ui.snap[0]) }
                     Btn("⛶", vt.windowOpen, Modifier.width(20.dp).height(20.dp), Pal.green) { vt.windowOpen = !vt.windowOpen }
                 }
                 Row(Modifier.weight(1f).fillMaxHeight().horizontalScroll(hs).padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
