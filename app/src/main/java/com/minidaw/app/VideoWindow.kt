@@ -26,7 +26,7 @@ fun VideoWindowOverlay(ui: UiState) {
     val vt = ui.videoTrack
     if (!vt.windowOpen && !vt.fullscreen) return
 
-    val beat = ui.arr.playhead
+    val beat = ui.snap[0]
     val activeClip = vt.activeClipAt(beat)
     val relSec = if (activeClip != null) ((beat - activeClip.startBeat).coerceAtLeast(0f) * 60f / ui.bpm.coerceAtLeast(1f)) + activeClip.offsetSec else 0f
 
