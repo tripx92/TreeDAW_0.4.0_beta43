@@ -55,7 +55,7 @@ val UiState.videoTrack: VideoTrackController get() = synchronized(videoControlle
 
 fun UiState.loadVideoFromBrowser(entryName: String, docIdOrUri: Any?) {
     val resolvedPath = resolveVideoPath(ctx, docIdOrUri, entryName)
-    videoTrack.addClip(name = entryName, sourcePath = resolvedPath, startBeat = arr.playhead.coerceAtLeast(0f), lenBeats = 16f)
+    videoTrack.addClip(name = entryName, sourcePath = resolvedPath, startBeat = snap[0].coerceAtLeast(0f), lenBeats = 16f)
     message = L("Видео добавлено на дорожку: $entryName", "Video added to track: $entryName")
 }
 
